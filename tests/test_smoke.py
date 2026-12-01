@@ -52,3 +52,8 @@ def test_multa_por_retraso():
         db.commit()
     ret = client.post(f"/loans/{loan['id']}/return").json()
     assert ret["fine_amount"] == 15.0
+
+
+def test_interfaz_web_disponible():
+    res = client.get("/")
+    assert res.status_code == 200 and "<title>" in res.text
